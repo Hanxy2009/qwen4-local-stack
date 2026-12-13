@@ -33,9 +33,9 @@ GW = "http://127.0.0.1:18805"
 MODEL = "qwen4-35b-a3b-ud-iq4_xs"
 SSH = r"C:\Windows\System32\OpenSSH\ssh.exe"
 RUNNER_TASK = "WP_WU_RunnerD_5min"
-PAUSE_FLAG = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206\ab_running.flag")
-LOCK = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206\runner_dual.lock")
-LOCK2 = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206\runner_batch_wu.lock")
+PAUSE_FLAG = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206\ab_running.flag")
+LOCK = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206\runner_dual.lock")
+LOCK2 = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206\runner_batch_wu.lock")
 
 app = FastAPI(title="qwen4tasks", version="0.1.0")
 _events = {}   # task_id -> list[dict]

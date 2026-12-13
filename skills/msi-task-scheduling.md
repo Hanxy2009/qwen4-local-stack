@@ -20,7 +20,7 @@ WU 会话内编排器（人/智能监督）──每 30min schtasks──▶ 短
 ## 二、发车与验证（缺一即事故）
 
 1. **发车必验首卡**：启动后等第一张卡入账（tok_c>0 或产物落盘）才算发车成功；首卡失败立即修，不带病跑批（08 晨 agent_loop NameError 全天秒死即此教训）。
-2. **实例卫生**：发新实例前清全部旧实例，匹配名要覆盖**所有历史命名变体**（runner_v3/b2_runner/runner_wu/agent_loop/distill…），清后复核 Count=0。
+2. **实例卫生**：发新实例前清全部旧实例，匹配名要覆盖**所有历史命名变体**（runner_v3/b2_runner/runner_local/agent_loop/distill…），清后复核 Count=0。
 3. **patch 三验**：改 agent_loop/runner 必须 ①WU AST ②MSI AST ③前台单卡实跑，才可上队列。heredoc patch 高危（`\U` `\f` 转义连环坑），一律 Read+Edit。
 4. **单任务铁律**：同一时间一个 GPU 任务；并发实例互踩会导致 ledger 互写与 GPU 争用。
 

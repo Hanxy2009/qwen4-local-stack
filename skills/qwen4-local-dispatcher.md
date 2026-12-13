@@ -13,7 +13,7 @@ description: 把本地 Qwen4-35B-A3B（MSI Strata）标准接入 ZCode：provide
 
 ## 配置真源
 
-`C:\Users\WU\.zcode\v2\provider_config.json`（本地工作站；推理工作站在 `I:\AI\.zcode\v2`，别改错）。
+`<home>\.zcode\v2\provider_config.json`（本地工作站；推理工作站在 `I:\AI\.zcode\v2`，别改错）。
 
 ### provider 规则
 
@@ -67,7 +67,7 @@ description: 把本地 Qwen4-35B-A3B（MSI Strata）标准接入 ZCode：provide
 
 ## 子代理定义
 
-`C:\Users\WU\.zcode\agents\qwen4-local.md`：
+`<home>\.zcode\agents\qwen4-local.md`：
 
 ```yaml
 ---
@@ -118,7 +118,7 @@ injectAgentsMd: false
 5. Qwen 返回 `BLOCKED`、同调用失败 2 次、超预算 → `STATUS: ESCALATE`，带 artifact 升级 DSF。
 
 **工具**
-- `C:\Users\WU\bin\qwen4api\qwen4_route.py --prompt "<任务>" --chars N --intensity low|normal|high|background`
+- `<home>\bin\qwen4api\qwen4_route.py --prompt "<任务>" --chars N --intensity low|normal|high|background`
   → `{lane: fast|deep|cloud, agent, model, reason, health}`。
 - `fast→qwen4-runner`、`deep→qwen4-local`、`cloud→DSF/主代理自己做`。
 - 硬纪律：Qwen 同一时刻只派 1 个；本地 Qwen ∥ 云 DSF 可以，两个 Qwen 不可以。

@@ -5,7 +5,7 @@ description: 本地工作站本地 Qwen4 统一 API 网关（:18805，FastAPI）
 
 # qwen4api-gateway：本地 Qwen4 统一网关（2026-12-07 版）
 
-代码与数据：`C:\Users\WU\bin\qwen4api\`（qwen4api.py / weights.json / keys.json / admin.key / usage.jsonl）。
+代码与数据：`<home>\bin\qwen4api\`（qwen4api.py / weights.json / keys.json / admin.key / usage.jsonl）。
 后端：MSI Strata :8085（见 skill `strata-local-llm`）。完整协议：`docs/qwen4api-protocol.md`（已上云）。
 
 ## 为什么存在（口径结论，别重新调研）
@@ -20,8 +20,8 @@ description: 本地工作站本地 Qwen4 统一 API 网关（:18805，FastAPI）
 
 ## 启动/接入
 ```bat
-python C:\Users\WU\bin\qwen4api\qwen4api.py serve --port 18805    :: 常驻豁免进程
-python C:\Users\WU\bin\qwen4api\qwen4api.py key add <名> [日上限]  :: 明文只显示一次
+python <home>\bin\qwen4api\qwen4api.py serve --port 18805    :: 常驻豁免进程
+python <home>\bin\qwen4api\qwen4api.py key add <名> [日上限]  :: 明文只显示一次
 ```
 OpenAI SDK 直接设 `base_url=http://127.0.0.1:18805/v1`，密钥填 `key add` 返回的 q4a- 字符串；
 文字+图片：content 数组 `{"type":"image_url","image_url":{"url":"data:image/png;base64,..."}}`。
@@ -62,7 +62,7 @@ token 估算校准回写、daily_equiv/rpm 拦截 429、档位切换端点（走
 - 多模态用例图必须 ≥300×300（1×1 上游 400）。
 
 ## 2026-12-12 P0 Frontdoor :18807（对外 OpenAI 兼容入口）
-- 代码：`C:\Users\WU\bin\qwen4api\frontdoor.py`；说明 `P0_frontdoor_README.md`；开源复用 `P0_开源复用笔记.md`；自测 `p0_smoke.py`（30 项，`RESULT PASS`）。
+- 代码：`<home>\bin\qwen4api\frontdoor.py`；说明 `P0_frontdoor_README.md`；开源复用 `P0_开源复用笔记.md`；自测 `p0_smoke.py`（30 项，`RESULT PASS`）。
 - 启动：`python frontdoor.py serve --port 18807`；`start_services.py` 会补 18805/18806/18807；Startup `qwen4_services.vbs` + supervisor 每 5min 探活。
 - key：`frontdoor.py key add <name> --models dsf,qwen4 --rpm 60 --daily 1000 --cost 20`；keys 只存 sha；明文只显示一次；`key list/revoke`；默认 key 在 `default.key.txt`（勿外传）。
 - 端点：`/health`（免鉴权）、`/v1/models`、`/v1/chat/completions`（stream/non-stream）、`/v1/usage`、`/v1/admin/keys`（X-Admin-Key，不含 sha）。
@@ -72,8 +72,8 @@ token 估算校准回写、daily_equiv/rpm 拦截 429、档位切换端点（走
 - 坑：DSF/Qwen 都是 thinking，`max_tokens` 太小会正文为空（默认 2048/1024）；中文 body 过 Git Bash 可能变 GBK（客户端用 `-d @utf8.json`）；冷启动 5–8s 才 listen；上游 401/403 统一 503（不误导用户 key）；日计数尝试即计数、上游失败不退（设计选择）。
 
 ## 2026-12-12 每日巡检与 08:00/10:00 进度检查
-- 计划任务（每日）：`WP_DailyCheck_0645` / `_0800` / `_1000` 跑 `python C:\Users\WU\bin\qwen4api\daily_check.py --slot HHMM`；`WP_AgentCheck_0800` / `_1000` 在 08:05/10:05 跑 `agent_check.py --slot`。
-- `daily_check.py`：补 WU 18805/18806/18807 → 跑 supervisor（06:45 跳过）→ MSI 可达/引擎/arena → 台账>20min 且无 runner 触发 RunnerD → feed/frontdoor → 08:00/10:00 引擎在线跑 `p0_smoke.py`；写 `C:\Users\WU\bin\logs\daily_check_YYYYMMDD_HHMM.json` + `daily_check.log`。
+- 计划任务（每日）：`WP_DailyCheck_0645` / `_0800` / `_1000` 跑 `python <home>\bin\qwen4api\daily_check.py --slot HHMM`；`WP_AgentCheck_0800` / `_1000` 在 08:05/10:05 跑 `agent_check.py --slot`。
+- `daily_check.py`：补 WU 18805/18806/18807 → 跑 supervisor（06:45 跳过）→ MSI 可达/引擎/arena → 台账>20min 且无 runner 触发 RunnerD → feed/frontdoor → 08:00/10:00 引擎在线跑 `p0_smoke.py`；写 `<home>\bin\logs\daily_check_YYYYMMDD_HHMM.json` + `daily_check.log`。
 - `agent_check.py`：仅当报告有 WARN 或 smoke=FAIL 时启动 headless `zcode -p ... --mode yolo`（读报告→按 runbook 修复→写 `agent_check_HHMM.md` 并上云）；无 WARN 不烧 token。
 - 纪律：不重启 MSI/<phone>；23:00-06:40 禁 WOL；MSI 离线且窗口允许才 `msi_heavytask.py --no-autoshutdown "echo boot"`；引擎 down 用 ssh 触发 `StrataServeKeep`；不杀用户进程。
 - 已知：08:00 的 `p0_smoke` 会临时改 frontdoor_config 做 fallback 注入，P0 阶段 frontdoor 无生产流量；P1 起应改用独立测试端口/配置。
@@ -83,7 +83,7 @@ token 估算校准回写、daily_equiv/rpm 拦截 429、档位切换端点（走
 - **登录即拉**：Startup `runner_boot.vbs` → `runner_boot_wait.py`（非自动开机日跳过；其余日期直接 `/run WP_WU_RunnerD_5min`）。WU 09:00 重启后不再等 5 分钟节拍。
 - **supervisor**：serve up 且无 runner 且台账>3min → 立即触发；卡死判定阈值 15→30min（防误杀长卡）。
 - **测试压缩**：`orch_smoke_test.py` 截止从 40min→10min（09:20 跑，暂停生产 ≤10min，结束 qwen4tasks 自动 resume）；`war_game_test.py` 09:40 只跑 node 测试，不占推理槽；`WP_DailyCheck` 08:00/10:00 用 `p0_smoke.py --no-qwen` 轻量模式，不抢 2 个推理槽。
-- 日志：`runner_dual_wu.log`（LOOP start/serve down/BATCH_DONE）、`C:\Users\WU\bin\logs\runner_boot.log`。
+- 日志：`runner_dual_wu.log`（LOOP start/serve down/BATCH_DONE）、`<home>\bin\logs\runner_boot.log`。
 
 ## 2026-12-13 auto 模式：DSF 管理员 + Qwen4 执行
 
@@ -92,7 +92,7 @@ token 估算校准回写、daily_equiv/rpm 拦截 429、档位切换端点（走
 - 非流返回 `【管理员 DSF】...【Qwen4 执行】正文` + `auto.plan/usage/context_window`；流式先发 DSF 前缀 SSE，再透传 Qwen token（headers 0.5s、前缀 5–10s）。
 - 1M 是网关契约；Strata 当前仍 128K tier，真 1M 需切 k8v4，本轮未切。
 - 实测：auto 流前缀含“上下文1M/排队忙”；Qwen 单槽被 38K/90K prompt 占用时非流 50–69s，属排队不是 auto 故障。
-- A5 白本 b1u1 30 词：`C:\Users\WU\.zcode\workspace\baiben_auto_test\build_a5.py` → 4 页 14.8×21cm，30 词，omni 第1/2页 PASS；Qwen 空闲后 auto 生成 756 字摘要并重建，omni 第1/2页 PASS；验收 PASS。
+- A5 白本 b1u1 30 词：`<home>\.zcode\workspace\baiben_auto_test\build_a5.py` → 4 页 14.8×21cm，30 词，omni 第1/2页 PASS；Qwen 空闲后 auto 生成 756 字摘要并重建，omni 第1/2页 PASS；验收 PASS。
 - 文档 `Qwen4_Auto模式_20261213.md`；memory `qwen4-auto-mode.md`。
 
 ## 2026-12-12 公网 Agent Portal（/qwen4）+ Tailscale Key 管理页（陌生环境只给网址+key）
@@ -107,7 +107,7 @@ token 估算校准回写、daily_equiv/rpm 拦截 429、档位切换端点（走
 **真实链路（2026-12-12 实测）**
 `Funnel 8443 → 游戏 node :8092 → /qwen4 反代 → portal :8097 → frontdoor :18807 → qwen4api :18805 → MSI Strata :8085`
 Key 页：`tailnet :10001 → keypage :8098`（只绑 127.0.0.1）。
-- **实际游戏文件是 `C:\Users\WU\rw-server\server\server.js`（v5.3.1-online，`RW_PORT=8092`）**；`server-stack\rw-online*` 两份是旧拷贝，改错不生效。备份 `server.js.bak_qwen4_20261212`。
+- **实际游戏文件是 `<home>\rw-server\server\server.js`（v5.3.1-online，`RW_PORT=8092`）**；`server-stack\rw-online*` 两份是旧拷贝，改错不生效。备份 `server.js.bak_qwen4_20261212`。
 - 反代插在 `serve()` 的 OPTIONS 之后：`/qwen4` 301→`/qwen4/`；`/qwen4/*` strip 前缀后 `http.request` 到 8097。SSE 检测 `content-type: text/event-stream` 后：删除 `content-length`/`content-encoding`，加 `Cache-Control: no-cache, no-transform` 与 `X-Accel-Buffering: no`，`writeHead` 后 `flushHeaders`，再 `pres.pipe(res)`；请求/连接错误销毁上游，不缓冲。
 - `portal.py` 绑 `127.0.0.1:8097`；`FastAPI(docs_url=None, redoc_url=None, openapi_url=None)`，否则自带 Swagger 抢 `/docs`。
 - `keypage.py` 绑 `127.0.0.1:8098`；8095=CloudGate、8096=玩客云云盘，均不可占用。
@@ -143,7 +143,7 @@ Key 页：`tailnet :10001 → keypage :8098`（只绑 127.0.0.1）。
 
 ## 2026-12-13：Qwen4 harness（skill/memory 检索）
 
-- 文件 `C:\Users\WU\bin\qwen4api\qwen_harness.py`；索引 303 skill（本地+官方插件去重）、8 memory；ASCII 词+中文 bigram+同义词桥+IDF；skill≥4.0、memory≥2.0 才注入。
+- 文件 `<home>\bin\qwen4api\qwen_harness.py`；索引 303 skill（本地+官方插件去重）、8 memory；ASCII 词+中文 bigram+同义词桥+IDF；skill≥4.0、memory≥2.0 才注入。
 - 注入预算：top 2 描述 + top 1 命中段落/坑表（≤2KB）+ top 2 memory（各 1.2KB），总 5–6KB；无命中返回空串（简单任务零开销）。管理台 `include_body=False`。
 - P1 `run_worker` 与管理台 `admin_system(query)` 共用；`artifact_ready.harness_chars` 可验收。
 - 开关 `P1_HARNESS=0` / `QWEN_HARNESS=0`。
@@ -153,7 +153,7 @@ Key 页：`tailnet :10001 → keypage :8098`（只绑 127.0.0.1）。
 
 ## 2026-12-13：受控 Tool / 长命令 Job / 任务让出
 
-- `qwen_tools.py`：`read_file/list_dir/grep` 只读 `C:\Users\WU\.zcode\workspace`，拒绝密钥路径；`run_command` 白名单 `npx tsc`/`npx vitest`/`python -m py_compile`/`git status|diff|log|show`，`shell=False`，拒绝 `; & | < > ^`；`job_start/job_status/job_list/job_wait`，日志落 `qwen4api/qwen_jobs/`。
+- `qwen_tools.py`：`read_file/list_dir/grep` 只读 `<home>\.zcode\workspace`，拒绝密钥路径；`run_command` 白名单 `npx tsc`/`npx vitest`/`python -m py_compile`/`git status|diff|log|show`，`shell=False`，拒绝 `; & | < > ^`；`job_start/job_status/job_list/job_wait`，日志落 `qwen4api/qwen_jobs/`。
 - P1 `call_frontdoor` 支持 `tools` + `tool_calls`；`run_worker` 最多 4 步；`job_start` 后 `asyncio.to_thread(job_wait)`，等待期间不占 Qwen 槽；P1 请求级 `EXEC_LOCK` 改 `_NoLock`，短任务可在长 job 等待时继续。
 - 管理台 `GET /api/jobs` + 维护页 Job 表；DS 对话/每小时值班含 jobs；planner 支持 1–4 子任务 + deps 拓扑排序。
 - 实测：`orch_11901546e6e2` tsc job exit 0；`orch_aa33e65f887c` 并行完成；`orch_b40aa0a76d01` read_file 精确输出 `ALPHA-TOOL-OK`。

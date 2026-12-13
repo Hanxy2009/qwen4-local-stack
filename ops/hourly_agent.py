@@ -10,9 +10,9 @@ import sys
 import time
 from pathlib import Path
 
-LOGD = Path(r"C:\Users\WU\bin\logs")
-WS = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23")
-ZCODE = Path(r"C:\Users\WU\bin\zcode.cmd")
+LOGD = Path(r"<home>\bin\logs")
+WS = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23")
+ZCODE = Path(r"<home>\bin\zcode.cmd")
 PY = r"C:\Program Files\Python312\python.exe"
 NO_WIN = 0x08000000
 
@@ -48,12 +48,12 @@ def main():
         log(f"clean ({rep.name}); agent not started")
         return 0
     prompt = (
-        f"你是每小时性能巡检代理。读 {rep} 和 C:\\Users\\WU\\bin\\logs\\hourly_perf.log 最后 80 行。"
+        f"你是每小时性能巡检代理。读 {rep} 和 <home>\\bin\\logs\\hourly_perf.log 最后 80 行。"
         "分析 power/temp/util/tok_s_mean/CPU/queue/agents/runner/触发链；对已知问题按 runbook 修复："
         "serve down→ssh 触发 StrataServeKeep；无 runner→/run WP_WU_RunnerD_5min；"
         "重复 agent→msi_agents.py count/kill；服务缺失→start_services.py。"
         "禁止：重启 MSI/<phone>、23:00-06:40 WOL、杀用户进程、改生产代码、伪造指标。"
-        f"结论写 C:\\Users\\WU\\bin\\logs\\hourly_agent_{time.strftime('%Y%m%d_%H%M')}.md，"
+        f"结论写 <home>\\bin\\logs\\hourly_agent_{time.strftime('%Y%m%d_%H%M')}.md，"
         "并 wkycloud output push 到 local-llm-research；最终只输出 5 行以内。"
     )
     out = LOGD / f"hourly_agent_{time.strftime('%Y%m%d_%H%M')}.log"

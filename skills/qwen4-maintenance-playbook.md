@@ -14,7 +14,7 @@ description: Qwen4 维护管理员（DSF）的 7 天分析→灵活决策→安�
 
 ## 数据源（7 天窗口）
 
-- `C:\Users\WU\bin\logs\hourly_perf_*.json`：功率/温度/SM/利用率/decode；统计均值、峰值、降频样本、高温样本。
+- `<home>\bin\logs\hourly_perf_*.json`：功率/温度/SM/利用率/decode；统计均值、峰值、降频样本、高温样本。
 - `qwen_admin.sqlite3` 的 `maintenance_reports`：历史报告、actions、skills。
 - P1 `p1_orchestrator.sqlite3`：status 分布、失败模式、`running/verifying >45min` 卡死。
 - `qwen4api/qwen_jobs/*.json`：job 成功/失败/超时、耗时。
@@ -44,7 +44,7 @@ DSF 输出 Markdown + 末尾 JSON：
 ## 记录
 
 - 报告表新增字段：`analysis_json`（7天历史+候选+决策）、`skills_json`、`planned_json`、`applied_json`。
-- 每次运行追加：`C:\Users\WU\bin\qwen4api\maintenance_cases.jsonl`，一行一个 case：ts/report_id/title/skills/decisions/planned/applied/dsf_excerpt。
+- 每次运行追加：`<home>\bin\qwen4api\maintenance_cases.jsonl`，一行一个 case：ts/report_id/title/skills/decisions/planned/applied/dsf_excerpt。
 - 复盘时先看最近 20 行 case，找重复症状（高温、stale job、P1 卡死、runner 积压）再改 skill/阈值。
 
 ## 已知案例
@@ -58,8 +58,8 @@ DSF 输出 Markdown + 末尾 JSON：
 ## 运行
 
 ```bat
-python C:\Users\WU\bin\qwen4api\qwen_hourly_ops.py          :: 7天分析+按DSF决策执行
-python C:\Users\WU\bin\qwen4api\qwen_hourly_ops.py --no-fix :: 只分析不执行
+python <home>\bin\qwen4api\qwen_hourly_ops.py          :: 7天分析+按DSF决策执行
+python <home>\bin\qwen4api\qwen_hourly_ops.py --no-fix :: 只分析不执行
 ```
 
 管理台：`https://wu-<pi-node>.<tailnet>.ts.net:10001/` → 维护；报告可点开看 skills/planned/applied。

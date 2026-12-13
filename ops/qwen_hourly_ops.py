@@ -26,9 +26,9 @@ try:
 except Exception:
     qwen_tools = None
 
-BASE = Path(r"C:\Users\WU\bin\qwen4api")
-P1_DIR = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206")
-LOG = Path(r"C:\Users\WU\bin\logs\qwen_hourly_ops.log")
+BASE = Path(r"<home>\bin\qwen4api")
+P1_DIR = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206")
+LOG = Path(r"<home>\bin\logs\qwen_hourly_ops.log")
 CASE_LOG = BASE / "maintenance_cases.jsonl"
 RUNNER_LOG = P1_DIR / "runner_dual_wu.log"
 NO_WIN = 0x08000000

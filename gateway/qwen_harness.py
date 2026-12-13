@@ -16,9 +16,9 @@ import re
 from pathlib import Path
 from typing import Optional
 
-SKILLS_DIR = Path(r"C:\Users\WU\.zcode\skills")
-PLUGIN_ROOT = Path(r"C:\Users\WU\.zcode\cli\plugins\cache\zcode-plugins-official")
-MEM_DIR = Path(r"C:\Users\WU\.zcode\cli\memories\projects\draft-e4653ea7-8ee3-4711-9d87-bd440cd51e2f-72807ea00b8b4ece\memory")
+SKILLS_DIR = Path(r"<home>\.zcode\skills")
+PLUGIN_ROOT = Path(r"<home>\.zcode\cli\plugins\cache\zcode-plugins-official")
+MEM_DIR = Path(r"<home>\.zcode\cli\memories\projects\draft-e4653ea7-8ee3-4711-9d87-bd440cd51e2f-72807ea00b8b4ece\memory")
 
 _INDEX: Optional[list[dict]] = None
 _MEM: Optional[list[dict]] = None
@@ -108,7 +108,7 @@ def _clean(text: str) -> str:
     """去掉 本地工作站不可读的 I:\\ / MSI 本机路径行，防止模型照抄死路径。"""
     out = []
     for line in (text or "").splitlines():
-        if re.search(r"(?i)(?:^|[^A-Za-z])I:\\|C:\\Users\\MSI", line):
+        if re.search(r"(?i)(?:^|[^A-Za-z])I:\\|<home>", line):
             continue
         out.append(line)
     return "\n".join(out)

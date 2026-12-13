@@ -21,14 +21,14 @@ import time
 import urllib.request
 from pathlib import Path
 
-sys.path.insert(0, r"C:\Users\WU\bin")
+sys.path.insert(0, r"<home>\bin")
 import boot_calendar as cal  # noqa: E402
 
-BASE = Path(r"C:\Users\WU\bin\qwen4api")
-LOGD = Path(r"C:\Users\WU\bin\logs")
-LEDGER = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206\unified_ledger.jsonl")
-FEED_KEY = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206\feed.key")
-STRATA_KEY = Path(r"C:\Users\WU\.config\wky\strata_api.key")
+BASE = Path(r"<home>\bin\qwen4api")
+LOGD = Path(r"<home>\bin\logs")
+LEDGER = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206\unified_ledger.jsonl")
+FEED_KEY = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206\feed.key")
+STRATA_KEY = Path(r"<home>\.config\wky\strata_api.key")
 PY = r"C:\Program Files\Python312\python.exe"
 MSI_IP = "<lan-ip>"
 NO_WIN = 0x08000000
@@ -123,7 +123,7 @@ def ensure_msi(slot, actions, warnings):
             log(f"autoboot skipped: {reason}")
         else:
             log("MSI offline -> msi_heavytask gate (no-autoshutdown)")
-            rc, out = run([PY, r"C:\Users\WU\bin\msi_heavytask.py",
+            rc, out = run([PY, r"<home>\bin\msi_heavytask.py",
                            "--no-autoshutdown", "echo boot"], timeout=420)
             actions.append("msi_heavytask boot: " + (out or "").strip()[-200:])
             for _ in range(36):
@@ -170,7 +170,7 @@ def arena_mode(warnings):
         warnings.append("ssh down; arena mode unknown")
         return "unknown"
     rc, out = run(r'ssh -o ConnectTimeout=8 desktop-direct "findstr /c:\"arena: locked\" '
-                  r'/c:\"experts via mmap\" C:\Users\MSI\AppData\Local\Strata\launch\qwen4.engine.log"',
+                  r'/c:\"experts via mmap\" <home>\AppData\Local\Strata\launch\qwen4.engine.log"',
                   timeout=30, shell=True)
     lines = [x for x in (out or "").splitlines() if x.strip()]
     if not lines:
@@ -194,7 +194,7 @@ def main():
         warnings.append("WU service missing: " + str(wu))
 
     if a.slot != "0645":
-        rc, out = run([PY, r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23"
+        rc, out = run([PY, r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23"
                        r"\llm_bench_20261206\wu_supervisor.py"], timeout=180)
         actions.append("supervisor rc=%s %s" % (rc, (out or "").strip()[-120:]))
     else:

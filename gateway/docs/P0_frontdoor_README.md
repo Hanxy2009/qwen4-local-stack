@@ -1,6 +1,6 @@
 # P0 Frontdoor（:18807）使用与验收说明
 
-日期：2026-12-12　版本：p0　代码：`C:\Users\WU\bin\qwen4api\frontdoor.py`
+日期：2026-12-12　版本：p0　代码：`<home>\bin\qwen4api\frontdoor.py`
 
 ## 1. 它是什么
 
@@ -9,8 +9,8 @@
 ## 2. 启动与自启
 
 ```bat
-python C:\Users\WU\bin\qwen4api\frontdoor.py serve --port 18807
-python C:\Users\WU\bin\qwen4api\start_services.py   :: 缺哪个起哪个（18805/18806/18807/8097/8098）
+python <home>\bin\qwen4api\frontdoor.py serve --port 18807
+python <home>\bin\qwen4api\start_services.py   :: 缺哪个起哪个（18805/18806/18807/8097/8098）
 ```
 
 - Startup 的 `qwen4_services.vbs`（纯 ASCII）登录即拉起；supervisor 每 5 分钟探 18805/18806/18807/8097/8098，缺则 `start_services.py` 自愈。冷启动实测约 5–8s 才 listen，健康检查要重试。
@@ -25,7 +25,7 @@ python frontdoor.py key revoke alice        :: 或 revoke k_xxxxxxxx
 ```
 
 - 存储：`frontdoor_keys.json` 只存 sha256；`frontdoor_admin.key` 用于 `GET /v1/admin/keys` 的 `X-Admin-Key`（只读管理请求，仅本机；不用于推理请求）。
-- 当前已生成默认 key：`C:\Users\WU\bin\qwen4api\default.key.txt`（勿提交/外传；用完可 revoke 重建）。
+- 当前已生成默认 key：`<home>\bin\qwen4api\default.key.txt`（勿提交/外传；用完可 revoke 重建）。
 
 ## 4. 调用
 
@@ -88,7 +88,7 @@ curl -H "Authorization: Bearer q4o-..." "http://127.0.0.1:18807/v1/usage?day=202
 ## 8. 自测
 
 ```bat
-python C:\Users\WU\bin\qwen4api\p0_smoke.py
+python <home>\bin\qwen4api\p0_smoke.py
 ```
 
 覆盖：health/dsf up、401 缺/错 key、403 模型越权、413 大上下文、DSF 非流/流式、请求 ID、usage、RPM/日请求/成本 429+Retry-After、并发预扣（一 200 一 429）、revoke 401、admin 端点、DSF→Qwen 回退、Qwen4 路由、`/v1/usage`。预期 `RESULT PASS`。
@@ -107,7 +107,7 @@ python C:\Users\WU\bin\qwen4api\p0_smoke.py
 ## 10. 公网 Agent Portal（2026-12-12 落地）
 
 - 文档（公开）`https://wu-<pi-node>.<tailnet>.ts.net:8443/qwen4/docs`；Base URL `https://wu-<pi-node>.<tailnet>.ts.net:8443/qwen4/v1`；Key 管理页（仅 tailnet）`https://wu-<pi-node>.<tailnet>.ts.net:10001/`。
-- 链路：Funnel 8443 → 游戏 node `:8092`（`C:\Users\WU\rw-server\server\server.js` v5.3.1）→ `/qwen4` 反代 → `portal.py :8097` → frontdoor `:18807`。
+- 链路：Funnel 8443 → 游戏 node `:8092`（`<home>\rw-server\server\server.js` v5.3.1）→ `/qwen4` 反代 → `portal.py :8097` → frontdoor `:18807`。
 - Key 页：`keypage.py :8098`（只绑 127.0.0.1，由 `tailscale serve --https=10001` 暴露）；新建/撤销走 frontdoor CLI，列表走 `GET /v1/admin/keys`（本机 + admin key）。
 - 公网只暴露 `/qwen4/docs`、`/qwen4/health`、`/qwen4/v1/*`；`/qwen4/v1/admin/*` 403，`/qwen4/api/*` 404。
 - 自启：`start_services.py` 补 8097/8098；Startup + supervisor 已覆盖；游戏 `rw-server-autostart` 不受影响。

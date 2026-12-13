@@ -4,7 +4,7 @@
   "dsf": {
    "kind": "openai",
    "base_url": "<upstream-base-url>",
-   "api_key_file": "C:\\Users\\WU\\.config\\wky\\<upstream-key-file>",
+   "api_key_file": "<home>\\.config\\wky\\<upstream-key-file>",
    "model": "deepseek-v4.1-flash",
    "timeout_s": 180,
    "max_context": 128000,
@@ -17,7 +17,7 @@
   "qwen4": {
    "kind": "openai",
    "base_url": "http://127.0.0.1:18805/v1",
-   "api_key_file": "C:\\Users\\WU\\bin\\qwen4api\\.selftest_key",
+   "api_key_file": "<home>\\bin\\qwen4api\\.selftest_key",
    "model": "qwen4-35b-a3b-ud-iq4_xs",
    "timeout_s": 900,
    "max_context": 131072,
@@ -31,7 +31,7 @@
   "auto": {
    "kind": "auto",
    "base_url": "http://127.0.0.1:18805/v1",
-   "api_key_file": "C:\\Users\\WU\\bin\\qwen4api\\.selftest_key",
+   "api_key_file": "<home>\\bin\\qwen4api\\.selftest_key",
    "model": "qwen4-35b-a3b-ud-iq4_xs",
    "timeout_s": 900,
    "max_context": 1048576,

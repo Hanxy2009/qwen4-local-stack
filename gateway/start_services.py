@@ -15,8 +15,8 @@ import sys
 import time
 from pathlib import Path
 
-BASE = Path(r"C:\Users\WU\bin\qwen4api")
-P1_DIR = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206")
+BASE = Path(r"<home>\bin\qwen4api")
+P1_DIR = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206")
 PY = r"C:\Program Files\Python312\python.exe"
 NO_WIN = 0x08000000
 

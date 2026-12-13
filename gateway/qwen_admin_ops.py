@@ -27,18 +27,18 @@ try:
 except Exception:
     qwen_tools = None
 
-BASE = Path(r"C:\Users\WU\bin\qwen4api")
-P1_DIR = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206")
+BASE = Path(r"<home>\bin\qwen4api")
+P1_DIR = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206")
 P1_DB = Path(os.environ.get("P1_DB", str(P1_DIR / "p1_orchestrator.sqlite3")))
 P1_URL = os.environ.get("P1_URL", "http://127.0.0.1:18808")
 FRONT = "http://127.0.0.1:18807"
 QWEN_HEALTH = "http://127.0.0.1:18805/health"
 KEY_FILE = BASE / "default.key.txt"
 ADMIN_DB = Path(os.environ.get("QWEN_ADMIN_DB", str(BASE / "qwen_admin.sqlite3")))
-LOG_DIR = Path(r"C:\Users\WU\bin\logs")
-SKILL_FILE = Path(r"C:\Users\WU\.zcode\skills\qwen4-local-dispatcher\SKILL.md")
-MEM_FILE = Path(r"C:\Users\WU\.zcode\cli\memories\projects\draft-e4653ea7-8ee3-4711-9d87-bd440cd51e2f-72807ea00b8b4ece\memory\zcode-qwen4-dispatcher.md")
-AGENTS_FILE = Path(r"C:\Users\WU\.zcode\AGENTS.md")
+LOG_DIR = Path(r"<home>\bin\logs")
+SKILL_FILE = Path(r"<home>\.zcode\skills\qwen4-local-dispatcher\SKILL.md")
+MEM_FILE = Path(r"<home>\.zcode\cli\memories\projects\draft-e4653ea7-8ee3-4711-9d87-bd440cd51e2f-72807ea00b8b4ece\memory\zcode-qwen4-dispatcher.md")
+AGENTS_FILE = Path(r"<home>\.zcode\AGENTS.md")
 
 router = APIRouter()
 

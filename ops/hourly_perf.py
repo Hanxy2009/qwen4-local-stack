@@ -6,7 +6,7 @@
   - 引擎在线但无 runner → 触发 WP_WU_RunnerD_5min
   - RunnerD/Supervisor 任务被禁 → 重新启用
 告警：温度>80、generating 时功率<80W、tok_s_mean<45、agents>1、台账>25min
-输出：C:\\Users\\WU\\bin\\logs\\hourly_perf_YYYYMMDD_HHMM.json + hourly_perf.log
+输出：<home>\\bin\\logs\\hourly_perf_YYYYMMDD_HHMM.json + hourly_perf.log
 """
 import json
 import re
@@ -16,11 +16,11 @@ import time
 import urllib.request
 from pathlib import Path
 
-BASE = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206")
-LOGD = Path(r"C:\Users\WU\bin\logs")
+BASE = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\llm_bench_20261206")
+LOGD = Path(r"<home>\bin\logs")
 LEDGER = BASE / "unified_ledger.jsonl"
 FEED_KEY = BASE / "feed.key"
-STRATA_KEY = Path(r"C:\Users\WU\.config\wky\strata_api.key")
+STRATA_KEY = Path(r"<home>\.config\wky\strata_api.key")
 PY = r"C:\Program Files\Python312\python.exe"
 NO_WIN = 0x08000000
 
@@ -60,7 +60,7 @@ def http_json(url, headers=None, timeout=8):
 
 
 def runner_count():
-    rc, out = run(r'powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\WU\bin\count_runner.ps1', 40)
+    rc, out = run(r'powershell -NoProfile -ExecutionPolicy Bypass -File <home>\bin\count_runner.ps1', 40)
     try:
         return int((out or "0").strip().splitlines()[-1])
     except Exception:
@@ -81,7 +81,7 @@ def ledger_age():
 def main():
     rec = {"ts": time.strftime("%F %T"), "warnings": [], "actions": []}
     # WU services
-    rc, out = run([PY, r"C:\Users\WU\bin\qwen4api\start_services.py"], 120)
+    rc, out = run([PY, r"<home>\bin\qwen4api\start_services.py"], 120)
     rec["wu_services"] = out.strip()[-200:]
 
     # qwen4api / engine
@@ -135,7 +135,7 @@ def main():
 
     # engine start markers: catch the 12-12 regression class (mmap / --batch / small cache)
     rc, out = run(r'ssh -o ConnectTimeout=8 desktop-direct '
-                  r'"C:\PROGRA~1\Python311\python.exe C:\Users\MSI\bin\check_last_start.py"', 60)
+                  r'"C:\PROGRA~1\Python311\python.exe <home>\bin\check_last_start.py"', 60)
     if rc == 0 and out.strip():
         rec["engine_markers"] = out.strip()[-400:]
         mm = re.search(r"experts via mmap -> \[([^\]]*)\]", out)
@@ -214,7 +214,7 @@ def main():
         rec["actions"].append("runner started (none running)")
     if age > 30 and rec.get("agents", 0) == 0:
         rec["warnings"].append(f"ledger stale {age}min (agents=0; runner may be stuck)")
-        run(r'powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\WU\bin\kill_runner.ps1', 60)
+        run(r'powershell -NoProfile -ExecutionPolicy Bypass -File <home>\bin\kill_runner.ps1', 60)
         for lk in ("runner_dual.lock", "runner_batch_wu.lock"):
             try:
                 (BASE / lk).unlink(missing_ok=True)

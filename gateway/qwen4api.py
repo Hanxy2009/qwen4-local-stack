@@ -13,9 +13,9 @@ r"""qwen4api -- WU 侧本地 Qwen4 统一 API 网关（MSI Strata 后端）
 completion_tokens 含 reasoning（引擎实测），drafts 为投机内部量不计账。
 
 运行（WU）：
-  python C:\Users\WU\bin\qwen4api\qwen4api.py serve [--port 18805]
-  python C:\Users\WU\bin\qwen4api\qwen4api.py key add <名称> [日当量上限]
-  python C:\Users\WU\bin\qwen4api\qwen4api.py key list | key revoke <名> | key admin
+  python <home>\bin\qwen4api\qwen4api.py serve [--port 18805]
+  python <home>\bin\qwen4api\qwen4api.py key add <名称> [日当量上限]
+  python <home>\bin\qwen4api\qwen4api.py key list | key revoke <名> | key admin
 """
 import argparse
 import hashlib
@@ -468,7 +468,7 @@ def _status():
                     "expert_cache_mib": eng.get("expert_cache_mib")},
         },
         "msi": {"power": "on" if msi_ssh_cached() else "off/unreachable",
-                "host": "DESKTOP-VKOAE16", "ip": "<lan-ip>", "ssh_alias": MSI_SSH,
+                "host": "<hostname>", "ip": "<lan-ip>", "ssh_alias": MSI_SSH,
                 "gpu_util": hw.get("gpu_util"), "gpu_temp": hw.get("gpu_temp"),
                 "gpu_power_w": round(hw.get("gpu_power") or 0, 1), "cpu": hw.get("cpu"),
                 "busy": live.get("state") in ("generating", "reading")},

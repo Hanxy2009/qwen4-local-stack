@@ -2,7 +2,7 @@
 r"""qwen_tools.py — Qwen4 受控工具网关（P1 / 管理员共用）。
 
 原则：
-- 只读工作区（默认 C:\Users\WU\.zcode\workspace），拒绝密钥/配置文件；
+- 只读工作区（默认 <home>\.zcode\workspace），拒绝密钥/配置文件；
 - 只运行白名单命令（tsc / vitest / py_compile / git status|diff），shell=False；
 - 长命令用 job_start 后台跑，job_status 取尾部输出，避免在 Qwen 回合里 sleep；
 - 所有输出截断，所有拒绝都返回结构化 error，不静默。
@@ -21,9 +21,9 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-ROOT_DEFAULT = r"C:\Users\WU\.zcode\workspace"
-JOBS_DIR = Path(os.environ.get("QWEN_JOBS_DIR", r"C:\Users\WU\bin\qwen4api\qwen_jobs"))
-THERMAL_GUARD = Path(os.environ.get("QWEN_THERMAL_GUARD", r"C:\Users\WU\bin\qwen4api\qwen_thermal_guard.json"))
+ROOT_DEFAULT = r"<home>\.zcode\workspace"
+JOBS_DIR = Path(os.environ.get("QWEN_JOBS_DIR", r"<home>\bin\qwen4api\qwen_jobs"))
+THERMAL_GUARD = Path(os.environ.get("QWEN_THERMAL_GUARD", r"<home>\bin\qwen4api\qwen_thermal_guard.json"))
 MAX_READ = 8192
 MAX_OUTPUT = 8192
 SECRET_NAMES = {".env", "admin.key", "default.key.txt", "keys.json",

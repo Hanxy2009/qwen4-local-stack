@@ -9,10 +9,10 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, r"C:\Users\WU\bin")
+sys.path.insert(0, r"<home>\bin")
 import boot_calendar as cal  # noqa: E402
 
-LOG = Path(r"C:\Users\WU\bin\logs\runner_boot.log")
+LOG = Path(r"<home>\bin\logs\runner_boot.log")
 NO_WIN = 0x08000000
 
 

@@ -13,13 +13,13 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, r"C:\Users\WU\bin")
+sys.path.insert(0, r"<home>\bin")
 import boot_calendar as cal  # noqa: E402
 
-BASE = Path(r"C:\Users\WU\bin\qwen4api")
-LOGD = Path(r"C:\Users\WU\bin\logs")
-WS = Path(r"C:\Users\WU\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23")
-ZCODE = Path(r"C:\Users\WU\bin\zcode.cmd")
+BASE = Path(r"<home>\bin\qwen4api")
+LOGD = Path(r"<home>\bin\logs")
+WS = Path(r"<home>\.zcode\workspace\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23")
+ZCODE = Path(r"<home>\bin\zcode.cmd")
 PY = r"C:\Program Files\Python312\python.exe"
 NO_WIN = 0x08000000
 
@@ -80,17 +80,17 @@ def main():
         return 0
 
     prompt = (
-        f"你是 {a.slot} 巡检代理。先读报告 {rep} 和 C:\\Users\\WU\\bin\\logs\\daily_check.log 最后 80 行。"
+        f"你是 {a.slot} 巡检代理。先读报告 {rep} 和 <home>\\bin\\logs\\daily_check.log 最后 80 行。"
         "daily_check.py 已做基础自愈；现在逐项复现/修复 WARN 与 FAIL："
         "0) 自动开机纪律：只有周一至周五 06:40、周六 07:20 可自动开机；周日与法定节假日"
-        "（见 C:\\Users\\WU\\bin\\boot_calendar.json）不得自动开机，除非该日期在 special_boot；"
+        "（见 <home>\\bin\\boot_calendar.json）不得自动开机，除非该日期在 special_boot；"
         "非开机日 MSI 离线属预期，不要调用 msi_heavytask；"
-        "1) WU 端口 18805/18806/18807→缺则 python C:\\Users\\WU\\bin\\qwen4api\\start_services.py；"
-        "2) MSI 可达/引擎/arena→离线且不在 23:00-06:40 窗口才用 python C:\\Users\\WU\\bin\\msi_heavytask.py --no-autoshutdown \"echo boot\"，引擎 down 用 ssh desktop-direct 触发 schtasks /run /tn StrataServeKeep；"
+        "1) WU 端口 18805/18806/18807→缺则 python <home>\\bin\\qwen4api\\start_services.py；"
+        "2) MSI 可达/引擎/arena→离线且不在 23:00-06:40 窗口才用 python <home>\\bin\\msi_heavytask.py --no-autoshutdown \"echo boot\"，引擎 down 用 ssh desktop-direct 触发 schtasks /run /tn StrataServeKeep；"
         "3) 台账/runner→>20min 无 runner 触发 WP_WU_RunnerD_5min；重复 agent 用 msi_agents.py count/kill；"
         "4) P0→引擎在线跑 p0_smoke.py，FAIL 按输出定位。"
         "禁止：重启 MSI/<phone>、23:00-06:40 WOL、杀用户进程、改生产代码、伪造 PASS。"
-        f"结论写到 C:\\Users\\WU\\bin\\logs\\agent_check_{a.slot}.md（证据/关键数字/仍存在风险），"
+        f"结论写到 <home>\\bin\\logs\\agent_check_{a.slot}.md（证据/关键数字/仍存在风险），"
         "并 wkycloud output push 到 local-llm-research；最终答复只输出 5 行以内结论。"
     )
     out_log = LOGD / f"agent_check_{time.strftime('%Y%m%d')}_{a.slot}.log"

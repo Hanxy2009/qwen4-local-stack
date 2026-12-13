@@ -20,7 +20,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from qwen_admin_ops import router as admin_router
 from qwen_admin_ui import ADMIN_PAGE
 
-BASE = Path(r"C:\Users\WU\bin\qwen4api")
+BASE = Path(r"<home>\bin\qwen4api")
 PY = r"C:\Program Files\Python312\python.exe"
 FRONT = "http://127.0.0.1:18807"
 PUBLIC_BASE = "https://wu-<pi-node>.<tailnet>.ts.net:8443/qwen4/v1"
