@@ -1,0 +1,348 @@
+{
+ "_note": "结构样例：真实 provider_config.json 的 providerRules/providerModelRules 每条含内联 apiKey，绝不原样公开。展示 ZCode 如何声明本地 qwen4 双 provider（msi-strata-qwen4 直连推理机 18805 端口；qwen4-portal 走网关 auto 路由）与模型规则。",
+ "schemaVersion": 1,
+ "config": {
+  "providerRules_example": [
+   {
+    "providerId": "msi-strata-qwen4",
+    "templateId": "qwen-token-plan-team-cn",
+    "providerName": "Qwen4 本地（MSI Strata）",
+    "enabled": true,
+    "config": {
+     "group": "standard-personal",
+     "logo": {
+      "type": "builtin",
+      "key": "<api-key>"
+     },
+     "access": {
+      "type": "api-key",
+      "apiKey": "<api-key>"
+     },
+     "api": {
+      "type": "openai-chat-completions",
+      "baseUrl": "http://<lan-ip>:8085/v1"
+     },
+     "personalModelIds": [
+      "qwen4-35b-a3b-ud-iq4_xs"
+     ],
+     "modelOrder": [
+      "qwen4-35b-a3b-ud-iq4_xs"
+     ]
+    }
+   },
+   {
+    "providerId": "qwen4-portal",
+    "templateId": "qwen-token-plan-team-cn",
+    "providerName": "Qwen4 门户（auto 默认）",
+    "enabled": true,
+    "config": {
+     "group": "standard-personal",
+     "access": {
+      "type": "api-key",
+      "apiKey": "<api-key>"
+     },
+     "api": {
+      "type": "openai-chat-completions",
+      "baseUrl": "http://127.0.0.1:8097/v1"
+     },
+     "personalModelIds": [
+      "auto",
+      "qwen4",
+      "dsf"
+     ],
+     "modelOrder": [
+      "auto",
+      "qwen4",
+      "dsf"
+     ]
+    }
+   }
+  ],
+  "providerModelRules_example": [
+   {
+    "modelId": "qwen4-35b-a3b-ud-iq4_xs",
+    "config": {
+     "enabled": true,
+     "properties": {
+      "contextWindow": 131072,
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": false,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "supportsToolCall": true,
+      "supportsJsonSchemaOutput": false,
+      "supportsNativeWebSearch": false,
+      "supportsMidConversationSystem": false
+     },
+     "optionSpecs": {
+      "reasoningLevel": {
+       "values": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "map": "{\"reasoning_effort\": reasoningLevel}"
+      },
+      "maxOutputTokens": {
+       "max": 16384,
+       "map": "{\"max_tokens\": maxOutputTokens}"
+      }
+     }
+    },
+    "providerId": "msi-strata-qwen4"
+   },
+   {
+    "modelId": "qwen3.8-max",
+    "config": {
+     "enabled": false
+    },
+    "providerId": "msi-strata-qwen4"
+   },
+   {
+    "modelId": "qwen3.8-flash",
+    "config": {
+     "enabled": false
+    },
+    "providerId": "msi-strata-qwen4"
+   },
+   {
+    "modelId": "auto",
+    "config": {
+     "enabled": true,
+     "properties": {
+      "contextWindow": 1048576,
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": false,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "supportsToolCall": true,
+      "supportsJsonSchemaOutput": false,
+      "supportsNativeWebSearch": false,
+      "supportsMidConversationSystem": false
+     },
+     "optionSpecs": {
+      "reasoningLevel": {
+       "values": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "map": "{\"reasoning_effort\": reasoningLevel}"
+      },
+      "maxOutputTokens": {
+       "max": 16384,
+       "map": "{\"max_tokens\": maxOutputTokens}"
+      }
+     }
+    },
+    "providerId": "qwen4-portal"
+   },
+   {
+    "modelId": "qwen4",
+    "config": {
+     "enabled": true,
+     "properties": {
+      "contextWindow": 131072,
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": false,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "supportsToolCall": true,
+      "supportsJsonSchemaOutput": false,
+      "supportsNativeWebSearch": false,
+      "supportsMidConversationSystem": false
+     },
+     "optionSpecs": {
+      "reasoningLevel": {
+       "values": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "map": "{\"reasoning_effort\": reasoningLevel}"
+      },
+      "maxOutputTokens": {
+       "max": 16384,
+       "map": "{\"max_tokens\": maxOutputTokens}"
+      }
+     }
+    },
+    "providerId": "qwen4-portal"
+   },
+   {
+    "modelId": "dsf",
+    "config": {
+     "enabled": true,
+     "properties": {
+      "contextWindow": 128000,
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": false,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "supportsToolCall": true,
+      "supportsJsonSchemaOutput": false,
+      "supportsNativeWebSearch": false,
+      "supportsMidConversationSystem": false
+     },
+     "optionSpecs": {
+      "reasoningLevel": {
+       "values": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "map": "{\"reasoning_effort\": reasoningLevel}"
+      },
+      "maxOutputTokens": {
+       "max": 16384,
+       "map": "{\"max_tokens\": maxOutputTokens}"
+      }
+     }
+    },
+    "providerId": "qwen4-portal"
+   },
+   {
+    "modelId": "qwen3.8-max",
+    "config": {
+     "enabled": true,
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": false,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "supportsToolCall": true
+     }
+    },
+    "providerId": "qwen4-portal"
+   },
+   {
+    "modelId": "qwen3.8-flash",
+    "config": {
+     "enabled": true,
+     "properties": {
+      "inputFormat": {
+       "supportsText": true,
+       "supportsImage": false,
+       "supportsVideo": false,
+       "supportsAudio": false,
+       "supportsPdf": false
+      },
+      "supportsToolCall": true
+     }
+    },
+    "providerId": "qwen4-portal"
+   }
+  ],
+  "manualProviderModelRules_example": [
+   {
+    "modelId": "qwen4-max-preview",
+    "config": {
+     "enabled": true,
+     "properties": {
+      "contextWindow": 1000000,
+      "supportsJsonSchemaOutput": true,
+      "supportsNativeWebSearch": false,
+      "supportsMidConversationSystem": false,
+      "inputFormat": {
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsPdf": false
+      }
+     },
+     "optionSpecs": {
+      "reasoningLevel": {
+       "values": [
+        "disabled",
+        "enabled"
+       ],
+       "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}"
+      },
+      "maxOutputTokens": {
+       "max": 393216
+      }
+     }
+    },
+    "providerId": "bailian-token-plan"
+   },
+   {
+    "modelId": "qwen4-max",
+    "config": {
+     "enabled": true,
+     "properties": {
+      "contextWindow": 1000000,
+      "supportsJsonSchemaOutput": true,
+      "supportsNativeWebSearch": false,
+      "supportsMidConversationSystem": false,
+      "inputFormat": {
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsPdf": false
+      }
+     },
+     "optionSpecs": {
+      "reasoningLevel": {
+       "values": [
+        "disabled",
+        "enabled"
+       ],
+       "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}"
+      },
+      "maxOutputTokens": {
+       "max": 393216
+      }
+     }
+    },
+    "providerId": "bailian-token-plan"
+   },
+   {
+    "modelId": "qwen4-max",
+    "config": {
+     "enabled": true,
+     "properties": {
+      "contextWindow": 1000000,
+      "supportsJsonSchemaOutput": true,
+      "supportsNativeWebSearch": false,
+      "supportsMidConversationSystem": false,
+      "inputFormat": {
+       "supportsImage": true,
+       "supportsVideo": false,
+       "supportsPdf": false
+      }
+     },
+     "optionSpecs": {
+      "reasoningLevel": {
+       "values": [
+        "disabled",
+        "enabled"
+       ],
+       "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" || reasoningLevel == \"none\" ? \"disabled\" : \"enabled\"\n  },\n  \"enable_thinking\": reasoningLevel != \"disabled\" && reasoningLevel != \"none\",\n  \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n  }\n}"
+      },
+      "maxOutputTokens": {
+       "max": 393216
+      }
+     }
+    },
+    "providerId": "<upstream>-cn"
+   }
+  ],
+  "defaultModelSelection_example": {
+   "providerId": "qwen4-portal",
+   "modelId": "auto"
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "version": "p0",
+ "adapters": {
+  "dsf": {
+   "kind": "openai",
+   "base_url": "<upstream-base-url>",
+   "api_key_file": "C:\\Users\\WU\\.config\\wky\\<upstream-key-file>",
+   "model": "deepseek-v4.1-flash",
+   "timeout_s": 180,
+   "max_context": 128000,
+   "default_max_tokens": 2048,
+   "pricing": {
+    "in_per_m": 0.0,
+    "out_per_m": 0.0
+   }
+  },
+  "qwen4": {
+   "kind": "openai",
+   "base_url": "http://127.0.0.1:18805/v1",
+   "api_key_file": "C:\\Users\\WU\\bin\\qwen4api\\.selftest_key",
+   "model": "qwen4-35b-a3b-ud-iq4_xs",
+   "timeout_s": 900,
+   "max_context": 131072,
+   "default_max_tokens": 1024,
+   "health_url": "http://127.0.0.1:18805/health",
+   "pricing": {
+    "in_per_m": 0.0,
+    "out_per_m": 0.0
+   }
+  },
+  "auto": {
+   "kind": "auto",
+   "base_url": "http://127.0.0.1:18805/v1",
+   "api_key_file": "C:\\Users\\WU\\bin\\qwen4api\\.selftest_key",
+   "model": "qwen4-35b-a3b-ud-iq4_xs",
+   "timeout_s": 900,
+   "max_context": 1048576,
+   "default_max_tokens": 2048,
+   "health_url": "http://127.0.0.1:18805/health",
+   "planner": "dsf",
+   "worker": "qwen4",
+   "pricing": {
+    "in_per_m": 0.0,
+    "out_per_m": 0.0
+   }
+  }
+ },
+ "routes": {
+  "dsf": "dsf",
+  "deepseek-flash": "dsf",
+  "deepseek": "dsf",
+  "deepseek-v4.1-flash": "dsf",
+  "qwen4": "qwen4",
+  "qwen4-35b-a3b-ud-iq4_xs": "qwen4",
+  "auto": "auto"
+ },
+ "default_model": "dsf",
+ "fallback_to_qwen": true,
+ "limits": {
+  "default_rpm": 60,
+  "default_daily": 1000,
+  "default_max_cost_yuan": 5.0
+ }
+}

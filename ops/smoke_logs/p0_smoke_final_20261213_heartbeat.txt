@@ -1,0 +1,38 @@
+PASS health 200 | {"ok":true,"service":"frontdoor","version":"p0","time":"2026-12-13 12:58:52","adapters":{"dsf":{"up":true,"status":200,"
+PASS health dsf up
+PASS health qwen4 up
+PASS missing key 401 | {"error": {"message": "missing bearer api key", "type": "authentication_error", "param": null, "code": "missing_api_key"
+PASS missing key code
+PASS bad key 401 | {"error": {"message": "invalid api key", "type": "authentication_error", "param": null, "code": "invalid_api_key", "requ
+PASS bad key code
+PASS models 200 | {"object":"list","data":[{"id":"dsf","object":"model","created":0,"owned_by":"dsf","context_length":128000},{"id":"deepseek-flash","object":
+PASS model not allowed 403 | {"error": {"message": "api key is not allowed to use model 'dsf'", "type": "permission_error", "param": "model", "code": "insufficient_scope
+PASS context too large 413 | {"error": {"message": "estimated context 300020 exceeds 128000", "type": "invalid_request_error", "param": "messages", "code": "context_too_
+PASS dsf non-stream 200 | {"choices":[{"finish_reason":"stop","index":0,"message":{"content":"OK","role":"assistant"}}],"created":1797137935,"id":"chatcmpl-3fe440d466233a9c2d59","model":"deepseek-v4.1-flash
+PASS dsf request id header | {'date': 'Sun, 13 Dec 2026 04:58:50 GMT', 'server': 'uvicorn', 'x-request-id': 'req_69d932b580d949a6', 'x-model': 'deepseek-v4.1-flash', 'x-adapter': 'dsf', 'content-length': '278'
+PASS dsf usage tokens | {'completion_tokens': 2, 'prompt_tokens': 56, 'total_tokens': 58}
+PASS dsf stream 200
+PASS dsf stream has data | 33
+PASS dsf stream done | ['data: {"id":"chatcmpl-mxldiyew-b7c446619e120dd1","created":1797137938,"model":"deepseek-v4.1-flash","object":"chat.completion.chunk","choices":[{"finish_reason":"stop","index":0,
+PASS rpm first 200 | 200
+PASS rpm second 429 | {"error": {"message": "rpm limit exceeded (1/min)", "type": "rate_limit_error", "param": null, "code": "rate_limit_exceeded", "request_id": 
+PASS rpm retry-after | {'date': 'Sun, 13 Dec 2026 04:59:01 GMT', 'server': 'uvicorn', 'x-request-id': 'req_b8ef5b506f6c4f09', 'retry-after': '58', 'content-length': '164', 'content-type': 'application/js
+PASS daily first 200 | 200
+PASS daily second 429 | {"error": {"message": "daily request quota exceeded (1/day)", "type": "insufficient_quota", "param": null, "code": "quota_exceeded", "reques
+PASS daily retry-after | {'date': 'Sun, 13 Dec 2026 04:59:04 GMT', 'server': 'uvicorn', 'x-request-id': 'req_ec75aa7dd3474667', 'retry-after': '39655', 'content-length': '171', 'content-type': 'application
+PASS cost quota 429 | {"error": {"message": "cost quota exceeded (cap 1e-06 yuan/day)", "type": "insufficient_quota", "param": null, "code": "quota_exceeded", "re
+PASS cost retry-after | {'date': 'Sun, 13 Dec 2026 04:59:06 GMT', 'server': 'uvicorn', 'x-request-id': 'req_50e96f15b9fb472a', 'retry-after': '39654', 'content-length': '175', 'content-type': 'application
+PASS concurrent reservation one 429 | [429, 200]
+PASS revoked 401 | {"error": {"message": "api key is revoked", "type": "authentication_error", "param": null, "code": "invalid_api_key", "request_id": "req_330
+PASS admin keys 200 | {"object":"list","data":[{"id":"k_5f69d535","name":"smoke","enabled":false,"models":["dsf","qwen4"],"rpm":3,"daily":10,"max_cost_yuan":5.0,"
+PASS admin no key 403 | {"error": {"message": "admin key required", "type": "permission_error", "param": null, "code": "insufficient_scope", "request_id": "req_e56d
+PASS portal 403 no chunked | {'date': 'Sun, 13 Dec 2026 04:59:14 GMT', 'server': 'uvicorn', 'content-length': '92', 'content-type': 'application/json'}
+PASS portal qwen4 120K 200/413 | {'status': 200, 'body': '{"id":"chatcmpl-5991a8f8c6814db59557ebde","object":"chat.completion","created":1797137965,"model":"qwen4-35b-a3b-ud-iq4_xs","choices":[{"index":0,"message"
+PASS portal qwen4 120K context meta | {'estimated_before': 120090, 'estimated_after': 72210, 'compressed': True, 'messages_before': 10, 'messages_after': 7, 'threshold': 110592, 'folded': 4}
+PASS portal auto tool_calls | {'status': 200, 'tool_calls': [{'id': 'call_17dde851b70d4bd690da6b99', 'type': 'function', 'function': {'name': 'read_file', 'arguments': '{"path":"C:/tmp/demo.txt"}'}}], 'body': '
+PASS portal auto stream openai frames | {'status': 200, 'frames': 103, 'last': 'data: [DONE]'}
+PASS portal auto stream heartbeat | {'heartbeats': 5, 'first': ': keep-alive'}
+PASS fallback dsf->qwen4 200 | {'status': 200, 'adapter': 'qwen4'}
+PASS qwen4 200 | {"id":"chatcmpl-f8bed06c95864108a20d538f","object":"chat.completion","created":1797138039,"model":"qwen4-35b-a3b-ud-iq4_xs","choices":[{"index":0,"message":{"role":"assistant","con
+PASS usage 200 | {"requests":6,"prompt_tokens":73294,"completion_tokens":1096,"cost_yuan":0.0,"day":"2026-12-13"}
+RESULT PASS

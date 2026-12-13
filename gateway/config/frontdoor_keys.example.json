@@ -1,0 +1,16 @@
+{
+ "_note": "Virtual key 结构样例（真实 keys.json 的 key 字段只存 sha256）。字段语义见 gateway/docs/P0_开源复用笔记.md",
+ "q4a-example0000000000000000000000000000": {
+  "name": "example-key",
+  "key_hash": "sha256:<64-hex>",
+  "models": [
+   "qwen4",
+   "auto"
+  ],
+  "rpm_limit": 60,
+  "daily": 1000,
+  "max_cost_yuan": 5.0,
+  "enabled": true,
+  "created_at": "2026-12-13T00:00:00"
+ }
+}
