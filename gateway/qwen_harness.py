@@ -59,11 +59,11 @@ STOP_TERMS = {
 }
 
 PROJECT_ALIASES = {
-    "warfront": ("warfront", "铁锈", "rts", "战争风云"),
+    "warfront": ("warfront", "rts", "战争风云"),
     "msi": ("msi", "台式", "desktop-direct"),
     "qwen4": ("qwen4", "千问"),
     "bailian": ("bailian", "百炼"),
-    "k40": ("k40", "redmi", "ares"),
+    "phone": ("phone", "<model>", "<codename>"),
     "wps": ("wps", "金山"),
     "onecloud": ("玩客云", "onecloud", "wky"),
 }
